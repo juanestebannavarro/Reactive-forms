@@ -1,0 +1,83 @@
+<div class="container">
+  <h1>Registro de Usuario</h1>
+
+  <div class="exito" *ngIf="datosEnviados">
+    <h2> Registro exitoso!</h2>
+    <p><span>Nombre:</span> {{ datosEnviados.nombreCompleto }}</p>
+    <p><span>Correo:</span> {{ datosEnviados.correo }}</p>
+    <p><span>Usuario:</span> {{ datosEnviados.nombreUsuario }}</p>
+    <p><span>Edad:</span> {{ datosEnviados.edad }}</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="enviar()">
+
+    <!-- Nombre completo -->
+    <div class="campo" [ngClass]="{'invalido': f['nombreCompleto'].invalid && f['nombreCompleto'].touched, 'valido': f['nombreCompleto'].valid}">
+      <label>Nombre completo</label>
+      <input type="text" formControlName="nombreCompleto" placeholder="Tu nombre completo">
+      <span class="error" *ngIf="f['nombreCompleto'].touched && f['nombreCompleto'].hasError('required')">El nombre es requerido</span>
+      <span class="error" *ngIf="f['nombreCompleto'].touched && f['nombreCompleto'].hasError('minlength')">Mínimo 3 caracteres</span>
+    </div>
+
+    <!-- Correo -->
+    <div class="campo" [ngClass]="{'invalido': f['correo'].invalid && f['correo'].touched, 'valido': f['correo'].valid}">
+      <label>Correo electrónico</label>
+      <input type="email" formControlName="correo" placeholder="correo@ejemplo.com">
+      <span class="error" *ngIf="f['correo'].touched && f['correo'].hasError('required')">El correo es obligatorio</span>
+      <span class="error" *ngIf="f['correo'].touched && f['correo'].hasError('email')">Correo incorrecto</span>
+    </div>
+
+    <!-- Nombre de usuario -->
+    <div class="campo" [ngClass]="{'invalido': f['nombreUsuario'].invalid && f['nombreUsuario'].touched, 'valido': f['nombreUsuario'].valid}">
+      <label>Nombre de usuario</label>
+      <input type="text" formControlName="nombreUsuario" placeholder="solo_letras_numeros">
+      <span class="error" *ngIf="f['nombreUsuario'].touched && f['nombreUsuario'].hasError('required')">El usuario es obligatorio</span>
+      <span class="error" *ngIf="f['nombreUsuario'].touched && f['nombreUsuario'].hasError('pattern')">Solo letras, números y guion bajo</span>
+    </div>
+
+    <!-- Contraseña -->
+    <div class="campo" [ngClass]="{'invalido': f['password'].invalid && f['password'].touched, 'valido': f['password'].valid}">
+      <label>Contraseña</label>
+      <div class="input-group">
+        <input [type]="mostrarPassword ? 'text' : 'password'" formControlName="password" placeholder="Mínimo 8 caracteres">
+        <button type="button" class="toggle" (click)="mostrarPassword = !mostrarPassword">
+          {{ mostrarPassword ? '🙈' : '👁️' }}
+        </button>
+      </div>
+      <span class="error" *ngIf="f['password'].touched && f['password'].hasError('required')">La contraseña es obligatoria</span>
+      <span class="error" *ngIf="f['password'].touched && f['password'].hasError('minlength')">Mínimo 8 caracteres</span>
+      <div class="fortaleza" *ngIf="f['password'].value">
+        <span [ngClass]="fortaleza">{{ fortaleza | titlecase }}</span>
+        <div class="barra">
+          <div [ngClass]="'barra-' + fortaleza"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmar contraseña -->
+    <div class="campo" [ngClass]="{'invalido': form.hasError('passwordNoCoincide') && f['confirmarPassword'].touched, 'valido': !form.hasError('passwordNoCoincide') && f['confirmarPassword'].touched}">
+      <label>Confirmar contraseña</label>
+      <input type="password" formControlName="confirmarPassword" placeholder="Repite tu contraseña">
+      <span class="error" *ngIf="f['confirmarPassword'].touched && form.hasError('passwordNoCoincide')">Las contraseñas no coinciden</span>
+    </div>
+
+    <!-- Edad -->
+    <div class="campo" [ngClass]="{'invalido': f['edad'].invalid && f['edad'].touched, 'valido': f['edad'].valid}">
+      <label>Edad</label>
+      <input type="number" formControlName="edad" placeholder="Entre 15 y 90">
+      <span class="error" *ngIf="f['edad'].touched && f['edad'].hasError('required')">La edad es obligatoria</span>
+      <span class="error" *ngIf="f['edad'].touched && f['edad'].hasError('min')">Edad mínima 15 años</span>
+      <span class="error" *ngIf="f['edad'].touched && f['edad'].hasError('max')">Edad máxima 90 años</span>
+    </div>
+
+    <!-- Términos -->
+    <div class="campo-check" [ngClass]="{'invalido': f['terminos'].invalid && f['terminos'].touched}">
+      <input type="checkbox" formControlName="terminos" id="terminos">
+      <label for="terminos">Acepto los términos y condiciones</label>
+      <span class="error" *ngIf="f['terminos'].touched && f['terminos'].hasError('required')"> aceptar los términos</span>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Registrarse</button>
+
+  </form>
+</div>
